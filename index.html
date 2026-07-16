@@ -1,0 +1,597 @@
+<title>Samreen Malik — AI/ML Engineer</title>
+<meta name="description" content="AI/ML Engineer portfolio — LLM fine-tuning, RAG pipelines, AI agents, and computer vision." />
+<style>
+  @font-face {
+    font-family: 'Constantia-fallback';
+    src: local('Constantia'), local('Cambria');
+  }
+
+  :root {
+    --bg: #faf8f3;
+    --surface: #f1ede3;
+    --surface-2: #e9e2d3;
+    --ink: #201d18;
+    --ink-soft: #6b6459;
+    --ink-faint: #948c7c;
+    --accent: #a8691f;
+    --accent-ink: #6b4413;
+    --accent-soft: #ecd9b8;
+    --teal: #2f6d5f;
+    --teal-soft: #d9e8e2;
+    --border: #ddd5c3;
+    --border-strong: #c9bea6;
+    --shadow: 0 1px 2px rgba(32, 29, 24, 0.04);
+
+    --font-display: 'Constantia', 'Cambria', Georgia, 'Times New Roman', serif;
+    --font-body: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Consolas', 'SF Mono', 'Cascadia Code', Menlo, 'Courier New', monospace;
+
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #18150f;
+      --surface: #221e17;
+      --surface-2: #2b261d;
+      --ink: #f1ece0;
+      --ink-soft: #aba190;
+      --ink-faint: #7d7566;
+      --accent: #e8a94a;
+      --accent-ink: #ffdca3;
+      --accent-soft: #3a2c15;
+      --teal: #7cc4b3;
+      --teal-soft: #1f332e;
+      --border: #362f24;
+      --border-strong: #4a4132;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #18150f;
+    --surface: #221e17;
+    --surface-2: #2b261d;
+    --ink: #f1ece0;
+    --ink-soft: #aba190;
+    --ink-faint: #7d7566;
+    --accent: #e8a94a;
+    --accent-ink: #ffdca3;
+    --accent-soft: #3a2c15;
+    --teal: #7cc4b3;
+    --teal-soft: #1f332e;
+    --border: #362f24;
+    --border-strong: #4a4132;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  :root[data-theme="light"] {
+    --bg: #faf8f3;
+    --surface: #f1ede3;
+    --surface-2: #e9e2d3;
+    --ink: #201d18;
+    --ink-soft: #6b6459;
+    --ink-faint: #948c7c;
+    --accent: #a8691f;
+    --accent-ink: #6b4413;
+    --accent-soft: #ecd9b8;
+    --teal: #2f6d5f;
+    --teal-soft: #d9e8e2;
+    --border: #ddd5c3;
+    --border-strong: #c9bea6;
+    --shadow: 0 1px 2px rgba(32, 29, 24, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent-ink); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---- top bar ---- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .brand {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+  }
+  .brand strong { color: var(--ink); font-weight: 600; }
+  .toplinks {
+    display: flex;
+    gap: 22px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  .toplinks a { color: var(--ink-soft); text-decoration: none; }
+  .toplinks a:hover { color: var(--accent-ink); }
+
+  /* ---- hero ---- */
+  .hero {
+    padding: 76px 0 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .status-line {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--teal);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .status-line .prompt { color: var(--ink-faint); }
+  .status-line .cursor {
+    display: inline-block;
+    width: 7px;
+    height: 1em;
+    background: var(--teal);
+    animation: blink 1.1s steps(1) infinite;
+    vertical-align: text-bottom;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 5.2vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .role {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--accent-ink);
+    letter-spacing: 0.02em;
+    margin: 0 0 22px;
+  }
+  .thesis {
+    font-size: 1.125rem;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 30px;
+  }
+  .thesis strong { color: var(--ink); font-weight: 600; }
+
+  .hero-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-links a {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 9px 14px;
+    border-radius: 3px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .hero-links a:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .hero-links a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  @media (prefers-color-scheme: dark) { .hero-links a.primary { color: #1a1712; } }
+  :root[data-theme="dark"] .hero-links a.primary { color: #1a1712; }
+  :root[data-theme="light"] .hero-links a.primary { color: #fff; }
+  .hero-links a.primary:hover { color: inherit; opacity: 0.9; }
+
+  /* ---- metrics strip ---- */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+  .metric {
+    padding: 26px 24px;
+    border-right: 1px solid var(--border);
+  }
+  .metric:last-child { border-right: none; }
+  .metric .num {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .metric .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+  }
+  @media (max-width: 640px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .metric:nth-child(2) { border-right: none; }
+  }
+
+  /* ---- section headers ---- */
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 10px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    margin: 0 0 32px;
+    text-wrap: balance;
+  }
+
+  /* ---- experience timeline ---- */
+  .timeline { display: flex; flex-direction: column; gap: 30px; }
+  .job {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 20px;
+  }
+  .job time {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--ink-faint);
+    padding-top: 3px;
+  }
+  .job .role-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin: 0 0 2px;
+  }
+  .job .org {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    margin: 0 0 10px;
+  }
+  .job ul { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 0.9375rem; }
+  .job li { margin-bottom: 5px; }
+  .job li strong { color: var(--ink); font-weight: 600; }
+  @media (max-width: 640px) {
+    .job { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  /* ---- project run-cards ---- */
+  .projects { display: flex; flex-direction: column; gap: 18px; }
+  .project {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 24px 26px;
+  }
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .project-title { font-size: 1.0625rem; font-weight: 600; margin: 0; }
+  .project-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+  .chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    margin-right: 6px;
+  }
+  .project p.summary { color: var(--ink-soft); margin: 0 0 14px; font-size: 0.9375rem; }
+  .project .outcome {
+    font-size: 0.9375rem;
+    margin: 0 0 14px;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent-soft);
+    color: var(--ink);
+  }
+  .project .outcome strong { color: var(--accent-ink); }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stack span {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--ink-soft);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  /* ---- skills ---- */
+  .skill-groups { display: flex; flex-direction: column; gap: 14px; }
+  .skill-row { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: baseline; }
+  .skill-row .cat {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.02em;
+  }
+  .skill-row .items { color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.7; }
+  @media (max-width: 640px) {
+    .skill-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* ---- footer ---- */
+  footer { padding: 48px 0 64px; }
+  .foot-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  footer h2 { margin-bottom: 14px; }
+  footer p { color: var(--ink-soft); max-width: 44ch; margin: 0 0 20px; }
+  .foot-links { display: flex; flex-direction: column; gap: 8px; font-family: var(--font-mono); font-size: 0.875rem; }
+  .foot-links a { text-decoration: none; }
+  .foot-note {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    margin-top: 40px;
+  }
+</style>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><strong>Samreen Malik</strong> · ai/ml engineer</div>
+    <nav class="toplinks">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="status-line">
+      <span class="prompt">agent.status --check</span>
+      <span>→ production · 1,000,000+ active users</span>
+      <span class="cursor" aria-hidden="true"></span>
+    </p>
+    <h1>Samreen Malik</h1>
+    <p class="role">AI/ML Engineer — LLM Systems · RAG Pipelines · AI Agents · Computer Vision</p>
+    <p class="thesis">Building production AI systems for <strong>3+ years</strong> — from fine-tuned language models and retrieval pipelines to an autonomous UI-editing agent now used by <strong>over a million people</strong>.</p>
+    <div class="hero-links">
+      <a class="primary" href="mailto:samreenm846@gmail.com">Email</a>
+      <a href="https://github.com/Samreen85" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/samreen-malik-436a02249" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="metrics">
+  <div class="wrap" style="display:contents;">
+    <div class="metric">
+      <div class="num">3+</div>
+      <div class="label">YEARS SHIPPING<br />PRODUCTION AI</div>
+    </div>
+    <div class="metric">
+      <div class="num">1M+</div>
+      <div class="label">USERS ON SHIPPED<br />AI AGENT</div>
+    </div>
+    <div class="metric">
+      <div class="num">50K</div>
+      <div class="label">QA PAIRS GENERATED<br />FOR RAG CHATBOT</div>
+    </div>
+    <div class="metric">
+      <div class="num">10K</div>
+      <div class="label">IMAGES/CLASS<br />ANNOTATED FOR CV</div>
+    </div>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2>Where the work happened</h2>
+    <div class="timeline">
+
+      <div class="job">
+        <time>Jun 2025 — Present</time>
+        <div>
+          <p class="role-title">AI Developer</p>
+          <p class="org">UX Pilot AI · Remote (US)</p>
+          <ul>
+            <li>Built an AI agent for targeted, section-level UI editing, <strong>used by 1M+ users</strong></li>
+            <li>Fine-tuned and evaluated LLMs across multiple experiments; tracked runs with MLflow</li>
+            <li>Deployed models with vLLM for production-level inference; benchmarked speed and performance across architectures</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <time>Jun 2023 — Jun 2025</time>
+        <div>
+          <p class="role-title">AI Engineer / Data Scientist</p>
+          <p class="org">Funavary Technologies · Islamabad, Pakistan</p>
+          <ul>
+            <li>Owned end-to-end architecture design and deployment for AI products</li>
+            <li>Generated <strong>~50K question-answer pairs</strong> from raw sequential data to power RAG-based QA chatbots</li>
+            <li>Built data collection, cleaning, and automation pipelines feeding production systems</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <time>Sep 2022 — Jun 2023</time>
+        <div>
+          <p class="role-title">Machine Learning Engineer Intern</p>
+          <p class="org">Rapidev · Islamabad, Pakistan</p>
+          <ul>
+            <li>Collected, cleaned, and annotated large-scale image datasets for computer vision</li>
+            <li>Built and optimized preprocessing and annotation pipelines using CVAT and Roboflow</li>
+            <li>Applied YOLOv5 / YOLOv8 for object detection workflows</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Projects</p>
+    <h2>Selected work</h2>
+    <div class="projects">
+
+      <div class="project">
+        <div class="project-head">
+          <p class="project-title">UI-Editing AI Agent</p>
+          <p class="project-meta">UX Pilot AI · 2025</p>
+        </div>
+        <span class="chip">production</span>
+        <p class="summary" style="margin-top:10px;">An agentic system that lets users make targeted, section-level edits to UI designs through natural language rather than manual controls.</p>
+        <p class="outcome">Shipped to production and now used by <strong>over 1,000,000 users</strong> — the largest-scale system I've built end-to-end.</p>
+        <div class="stack"><span>LLM fine-tuning</span><span>vLLM</span><span>MLflow</span><span>Agentic pipelines</span></div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <p class="project-title">RAG QA Chatbot Pipeline</p>
+          <p class="project-meta">Funavary Technologies · 2023–2024</p>
+        </div>
+        <span class="chip">production</span>
+        <p class="summary" style="margin-top:10px;">A retrieval-augmented generation pipeline that turns raw sequential data into a QA chatbot, from data generation through to serving.</p>
+        <p class="outcome">Generated <strong>~50K question-answer pairs</strong> from raw data to train and ground the chatbot's responses.</p>
+        <div class="stack"><span>RAG</span><span>LLMs</span><span>Prompt engineering</span><span>Python</span></div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <p class="project-title">Tax-Genni</p>
+          <p class="project-meta">Funavary Technologies · Jul 2024</p>
+        </div>
+        <span class="chip">shipped</span>
+        <p class="summary" style="margin-top:10px;">A Flask API for tax-related services with automated weekly news ingestion and multi-mode search over a vector database.</p>
+        <p class="outcome">Implemented <strong>full-text, hybrid, and semantic search</strong> over Weaviate, plus cron-driven pipelines for continuous data freshness.</p>
+        <div class="stack"><span>Flask</span><span>Weaviate</span><span>PyTorch</span><span>OpenAI</span><span>Cron</span></div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <p class="project-title">Amibroker Formula Language Chatbot</p>
+          <p class="project-meta">Funavary Technologies · Feb 2024</p>
+        </div>
+        <span class="chip">case study</span>
+        <p class="summary" style="margin-top:10px;">Text-to-code system for AFL (technical trading scripts): one model converts natural-language queries into detailed prompts, a second turns those prompts into working AFL code.</p>
+        <p class="outcome">Two-stage fine-tuned LLM pipeline validated through rigorous testing against real trading-analysis queries.</p>
+        <div class="stack"><span>LLM fine-tuning</span><span>Two-stage pipeline</span><span>Prompt engineering</span><span>PyTorch</span></div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <p class="project-title">ChainGPT</p>
+          <p class="project-meta">Funavary Technologies · chainGPT.org · 2023</p>
+        </div>
+        <span class="chip">shipped</span>
+        <p class="summary" style="margin-top:10px;">Three LLM-powered modules for a Web3 platform: a crypto Q&amp;A chatbot, a Solidity smart-contract generator, and an automated blockchain news extractor.</p>
+        <p class="outcome">Built the <strong>end-to-end LLM training pipeline</strong> shared across all three modules, with RAG and prompt engineering tuned per use case.</p>
+        <div class="stack"><span>LangChain</span><span>RAG</span><span>Solidity</span><span>Blockchain</span></div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <p class="project-title">Military Object Detection</p>
+          <p class="project-meta">Rapidev · Sep 2022</p>
+        </div>
+        <span class="chip">research</span>
+        <p class="summary" style="margin-top:10px;">Object detection system distinguishing civilian from military vehicles and personnel across a 10-class dataset, built with a 3-intern team.</p>
+        <p class="outcome">Annotated <strong>~10K images per class</strong> and improved accuracy by incorporating null images into training.</p>
+        <div class="stack"><span>YOLOv5</span><span>CVAT</span><span>Roboflow</span><span>TensorFlow</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Skills</p>
+    <h2>Toolset</h2>
+    <div class="skill-groups">
+      <div class="skill-row"><div class="cat">LANGUAGE MODELS</div><div class="items">LLM fine-tuning, RAG pipelines, Prompt Engineering, LangChain, Transformers, GPT, Claude, Gemini, BERT, LSTMs</div></div>
+      <div class="skill-row"><div class="cat">MLOPS &amp; SERVING</div><div class="items">MLflow, vLLM, Docker, Kubernetes, RunPod, AWS, Azure, GCP, Cron Jobs</div></div>
+      <div class="skill-row"><div class="cat">COMPUTER VISION</div><div class="items">YOLOv5, YOLOv8, Object Detection, Image Classification, CVAT, Roboflow</div></div>
+      <div class="skill-row"><div class="cat">ML FRAMEWORKS</div><div class="items">PyTorch, TensorFlow, Keras, Scikit-learn, Hugging Face Transformers</div></div>
+      <div class="skill-row"><div class="cat">DATA &amp; SEARCH</div><div class="items">MySQL, PostgreSQL, MongoDB, Firestore, Weaviate, FAISS</div></div>
+      <div class="skill-row"><div class="cat">ENGINEERING</div><div class="items">Python, FastAPI, Flask, Django, Git, Cursor, Claude Code</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 style="margin-bottom:10px;">Let's talk</h2>
+        <p>Open to AI/ML Engineer roles working on LLM systems, RAG, and agentic products.</p>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:samreenm846@gmail.com">samreenm846@gmail.com</a>
+        <a href="https://github.com/Samreen85" target="_blank" rel="noopener">github.com/Samreen85</a>
+        <a href="https://www.linkedin.com/in/samreen-malik-436a02249" target="_blank" rel="noopener">linkedin.com/in/samreen-malik-436a02249</a>
+      </div>
+    </div>
+    <p class="foot-note">MS Computer Engineering, HITEC University Taxila — AI (ML, Computer Vision, Pattern Recognition)</p>
+  </div>
+</footer>
